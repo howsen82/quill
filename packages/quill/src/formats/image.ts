@@ -47,10 +47,11 @@ class Image extends EmbedBlot {
 
   html() {
     const { domNode } = this;
-    let src = Image.sanitize(domNode.getAttribute('src') ?? '');
-    if (/^\s*data:/i.test(src) && !SAFE_DATA_IMAGE.test(src)) {
-      src = UNSAFE_SRC;
-    }
+    const source = domNode.getAttribute('src') ?? '';
+    const src =
+      sanitize(source, ['http', 'https']) || SAFE_DATA_IMAGE.test(source)
+        ? source
+        : UNSAFE_SRC;
     const attributes = ['src', ...ATTRIBUTES].map((name) => {
       const value = name === 'src' ? src : domNode.getAttribute(name);
       return value == null ? '' : ` ${name}="${escapeText(value)}"`;

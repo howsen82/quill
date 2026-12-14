@@ -129,11 +129,13 @@ describe('HTML export escaping', () => {
     const editor = createEditor(
       '<p><img src="data:image/svg+xml;base64,AAAA"></p>' +
         '<p><img src="data:text/html;base64,AAAA"></p>' +
+        '<p><img src="da&#9;ta:text/plain,example"></p>' +
         '<p><img src="data:image/png;base64,AAAA"></p>',
     );
     const html = exportHTML(editor);
     expect(html).not.toContain('svg+xml');
     expect(html).not.toContain('text/html');
+    expect(html).not.toContain('text/plain');
     expect(html).toContain('src="data:image/png;base64,AAAA"');
   });
 

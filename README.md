@@ -1,3 +1,5 @@
+[![Main](https://github.com/howsen82/quill/actions/workflows/master.yml/badge.svg)](https://github.com/howsen82/quill/actions/workflows/master.yml)
+
 <h1 align="center">
   <a href="https://quilljs.com/" title="Quill">Quill Rich Text Editor</a>
 </h1>

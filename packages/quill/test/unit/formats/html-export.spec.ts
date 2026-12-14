@@ -74,6 +74,15 @@ describe('HTML export escaping', () => {
     expect(html).toContain('src="//:0"');
   });
 
+  test('image loaded from DOM keeps relative and http sources', () => {
+    const editor = createEditor(
+      '<p><img src="images/a.png"></p><p><img src="http://example.com/b.png"></p>',
+    );
+    const html = exportHTML(editor);
+    expect(html).toContain('src="images/a.png"');
+    expect(html).toContain('src="http://example.com/b.png"');
+  });
+
   test('link loaded from DOM with unsafe href', () => {
     const editor = createEditor(
       '<p><a href="javascript:alert(1)">link</a></p>',

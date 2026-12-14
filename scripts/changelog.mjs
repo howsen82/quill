@@ -65,4 +65,4 @@ await writeFile(changeLogFilePath, `${note}\n${currentChangeLog}`);
 await $`git add ${changelogFilename}`;
 const message = `Update ${changelogFilename}: ${release.tagName}`;
 await $`git commit -m ${message}`;
-await $`git push origin main`;
+await $`git push origin master`;
